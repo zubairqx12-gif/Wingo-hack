@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIP Signals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0f172a;color:#e5e7eb;font-family:Arial;margin:0}
+.container{max-width:420px;margin:auto;padding:15px}
+h1{text-align:center;color:#38bdf8}
+.card{background:#020617;border:1px solid #1e293b;border-radius:12px;padding:15px;margin-bottom:15px}
+.header{color:#facc15;font-weight:bold;margin-bottom:6px}
+input{width:100%;padding:10px;border-radius:6px;border:none;text-align:center;margin-bottom:8px}
+.signal{font-size:22px;text-align:center;margin:10px 0}
+.btn{width:48%;padding:10px;border:none;border-radius:6px;font-weight:bold}
+.row{display:flex;justify-content:space-between}
+.green{background:#22c55e}
+.orange{background:#fb923c}
+.sub{text-align:center;font-size:13px;color:#a5b4fc}
+.footer{text-align:center;font-size:12px;color:#94a3b8;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>VIP SIGNAL PANEL</h1>
+<div class="sub">User: <b>Zubairkhan</b></div>
+
+<!-- WINGO -->
+<div class="card">
+  <div class="header">🎯 Wingo (1m / 30s)</div>
+  <input id="wingoInput" maxlength="4" placeholder="Enter last 4 digit period">
+  <button class="btn green" style="width:100%" onclick="wingoSignal()">Get Signal</button>
+  <div class="signal" id="wingoResult">--</div>
+</div>
+
+<!-- AVIATOR -->
+<div class="card">
+  <div class="header">✈️ Aviator (Cash Out)</div>
+  <input id="aviatorInput" maxlength="4" placeholder="Enter last 4 digits">
+  <div class="signal" id="multi">1.00x</div>
+  <div class="row">
+    <button class="btn orange" onclick="startFly()">Start</button>
+    <button class="btn green" onclick="cashOut()">Cash Out</button>
+  </div>
+  <div class="sub" id="aviatorStatus">Waiting…</div>
+</div>
+
+<div class="footer">
+<a href="https://www.92star2.com/#/register?invitationCode=28688782379" style="color:#38bdf8">Game Link</a><br>
+<a href="https://t.me/zksalarygroup" style="color:#38bdf8">Telegram Channel</a><br>
+@ZKHEADAGENT – Contact karo hack bnana kly
+</div>
+
+</div>
+
+<script>
+/* WINGO – ONLY WITH 4 DIGIT INPUT */
+function wingoSignal(){
+  const v=document.getElementById("wingoInput").value.trim();
+  if(v.length!==4||isNaN(v)){alert("Enter exactly 4 digits");return;}
+  const sum=v.split('').reduce((a,b)=>a+Number(b),0);
+  document.getElementById("wingoResult").innerText=(sum%2===0)?"BIG":"SMALL";
+}
+
+/* AVIATOR – FIXED CRASH FROM 4 DIGITS */
+let flying=false, mult=1, crash=2, intv;
+function startFly(){
+  const v=document.getElementById("aviatorInput").value.trim();
+  if(v.length!==4||isNaN(v)){alert("Enter exactly 4 digits");return;}
+  if(flying) return;
+  crash=1.8+(Number(v)%7)*0.25; // fixed from digits
+  mult=1; flying=true;
+  document.getElementById("aviatorStatus").innerText="Flying…";
+  intv=setInterval(()=>{
+    mult+=0.03;
+    document.getElementById("multi").innerText=mult.toFixed(2)+"x";
+    if(mult>=crash){
+      clearInterval(intv); flying=false;
+      document.getElementById("aviatorStatus").innerText="❌ Crashed at "+crash.toFixed(2)+"x";
+    }
+  },120);
+}
+function cashOut(){
+  if(!flying){alert("Not flying");return;}
+  clearInterval(intv); flying=false;
+  document.getElementById("aviatorStatus").innerText="✅ Cashed Out at "+mult.toFixed(2)+"x";
+}
+</script>
+</body>
+    </html>
